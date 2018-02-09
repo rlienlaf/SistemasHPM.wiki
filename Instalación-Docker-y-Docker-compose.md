@@ -18,7 +18,7 @@ Finalmente iniciamos y habilitamos Docker:
 ```
 
 ## Prueba
-Para probar si Docker se instalo correctamente, podemos ejecutar el comando:
+Para probar si Docker se instaló correctamente, podemos ejecutar el comando:
 ```
 >  docker run hello-world
 ```
