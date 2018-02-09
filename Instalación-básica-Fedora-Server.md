@@ -33,7 +33,7 @@ server 2.south-america.pool.ntp.org iburst
 
 * Reiniciar ntpd
 ```
-systemctl restart ntpd
+>  systemctl restart ntpd
 ```
 
 ## Modificar los repositorios
@@ -45,12 +45,12 @@ Además, comentar la línea `mirrorlist` en caso de existir.
 
 Para finalizar, tirar el comando:
 ```
-yum clean all
+>  yum clean all
 ```
 
 ## Actualizar
 
 Finalmente actualizamos todos los paquetes del sistema:
 ```
-dnf update
+>  dnf update
 ```
