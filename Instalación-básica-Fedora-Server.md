@@ -47,3 +47,10 @@ Para finalizar, tirar el comando:
 ```
 yum clean all
 ```
+
+## Actualizar
+
+Finalmente actualizamos todos los paquetes del sistema:
+```
+dnf update
+```
