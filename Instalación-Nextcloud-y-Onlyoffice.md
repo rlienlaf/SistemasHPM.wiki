@@ -36,7 +36,7 @@ por: (para este caso al server se accedera por el puerto 10080 y 10443)
 ## Iniciamos los containers de Docker:
 Cada vez que queramos levantar los containers ejecutamos:
 ```
-docker-compose up --build -d
+>  docker-compose up --build -d
 ```
 
 ## Creando el administrador
@@ -46,5 +46,5 @@ Seguimos los pasos en la página para crear un administrador.
 ## Configurando los servidores
 Una vez creado el administrador, volvemos a la terminal, y dentro de la carpeta donde nos encontrábamos ejecutamos el siguiente comando:
 ```
-./set_configuration.sh
+>  ./set_configuration.sh
 ```
