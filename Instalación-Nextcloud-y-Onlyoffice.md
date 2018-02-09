@@ -1,0 +1,40 @@
+## Git
+Primeramente necesitamos instalar Git:
+```
+>  dnf install git
+```
+
+## Luego bajamos el repositorio:
+```
+>  git clone --recursive https://github.com/ONLYOFFICE/docker-onlyoffice-owncloud
+>  cd docker-onlyoffice-owncloud
+>  git submodule update --remote
+```
+## Configuración
+El repositorio originalmente instala Owncloud, pero podemos cambiar esto modificando el archivo `docker-compose.yml`, cambiamos la línea:
+```
+    image: owncloud:fpm  
+```
+por la línea:
+```
+    image: nextcloud:fpm  
+```
+
+Además, por defecto los puertos para acceder a Nextcloud serán 80 (http) y 443 (https). De ser necesario podemos cambiar esto al modificar las líneas:
+```
+  ports:
+    - 80:80
+    - 443:443    
+```
+por: (para este caso al server se accedera por el puerto 10080 y 10443)
+```
+  ports:
+    - 10080:80
+    - 10443:443 
+```
+
+## Iniciamos los containers de Docker:
+Cada vez que queramos levantar los containers ejecutamos:
+```
+docker-compose up --build -d
+```
