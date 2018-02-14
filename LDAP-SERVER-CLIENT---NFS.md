@@ -1,0 +1,1 @@
+https://www.server-world.info/en/note?os=Fedora_27&p=openldap&f=3
