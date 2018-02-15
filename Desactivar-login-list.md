@@ -1,0 +1,1 @@
+https://help.gnome.org/admin/system-admin-guide/stable/login-userlist-disable.html.en
