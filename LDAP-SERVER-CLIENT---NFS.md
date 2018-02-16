@@ -53,7 +53,7 @@ Reiniciamos y habilitamos el servicio:
 >  systemctl restart rpcbind
 >  systemctl enable rpcbind
 ```
-Luego, modificamos el archivo `/etc/auto.master`, en donde agregamos al final la línea y dejamos una línea vacía al final:
+Luego, modificamos el archivo `/etc/auto.master`, en donde agregamos al final la siguiente línea (y dejamos una línea vacía al final):
 ```
 /home /etc/auto.home --timeout=300
 
