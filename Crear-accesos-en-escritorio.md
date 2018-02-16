@@ -1,0 +1,1 @@
+http://diocesanos.es/blogs/equipotic/2014/10/02/creando-enlaces-en-el-escritorio-gnome-de-linux/
