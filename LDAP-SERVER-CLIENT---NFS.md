@@ -58,6 +58,7 @@ Reiniciamos y habilitamos el servicio:
 >  systemctl enable rpcbind
 ```
 Luego, modificamos el archivo `/etc/auto.master`, en donde agregamos al final la siguiente línea (y dejamos una línea vacía al final):
+* /etc/auto.master
 ```
 /home /etc/auto.home --timeout=300
 
@@ -65,6 +66,7 @@ Luego, modificamos el archivo `/etc/auto.master`, en donde agregamos al final la
 Es **importante** que el archivo `/etc/auto.master` tenga al final una línea vacía.
 
 Luego, creamos el archivo `/etc/auto.home`, en donde escribimos la línea:
+* /etc/auto.home
 ```
 * -fstype=nfs,rw,nosuid,soft  10.7.164.145:/home/&
 ```
