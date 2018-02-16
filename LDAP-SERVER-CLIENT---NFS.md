@@ -11,6 +11,8 @@ Luego nos sincronizamos con el servidor:
 ```
 >  authconfig --enableldap --enableldaptls --enableldapauth --ldapserver=10.7.164.145 --ldapbasedn="dc=hpm,dc=cl" --enablemkhomedir --update
 ```
+**Importante:** 10.7.164.145 es la IP del servidor en donde se configuró LDAP, cambiar dicha IP en el comando a la IP del servidor de LDAP que se esté utilizando.
+
 Luego, habilitamos las conexiones externas, para ello editamos el archivo `/etc/sssd/sssd.conf`, en donde buscamos la sección `[domain/default]` y le agregamos la línea:
 ```
 ldap_tls_reqcert = allow 
@@ -34,6 +36,8 @@ ldap_tls_reqcert = allow
   ...
 
 ```
+**Importante:** 10.7.164.145 es la IP del servidor en donde se configuró LDAP, cambiar dicha IP en el archivo a la IP del servidor de LDAP que se esté utilizando.
+
 Guardamos el archivo y reiniciamos el servicio sssd para cargar los cambios:
 ```
 >  systemctl restart sssd
@@ -64,6 +68,7 @@ Luego, creamos el archivo `/etc/auto.home`, en donde escribimos la línea:
 ```
 * -fstype=nfs,rw,nosuid,soft  10.7.164.145:/home/&
 ```
+**Importante:** 10.7.164.145 es la IP del servidor en donde se configuró NFS, cambiar dicha IP en la línea a la IP del servidor de NFS que se esté utilizando.
 
 Finalmente, recargamos el servicio de montado autofs:
 ```
