@@ -50,6 +50,30 @@ automount:  ldap files
 
 # NFS SERVER
 
+Instalamos los paquetes:
+
+```
+dnf -y install nfs-utils 
+```
+Luego, modificamos el archivo `/etc/exports`, en donde escribimos:
+
+```
+/home 10.7.0.0/16(rw,sync,no_root_squash)
+```
+
+Después, iniciamos y habilitamos los servicios:
+```
+systemctl start rpcbind autofs
+systemctl enable rpcbind autofs
+```
+
+Finalmente, agregamos el servicio al firewall:
+
+```
+>  firewall-cmd --add-service=nfs --permanent
+>  firewall-cmd --reload
+```
+
 # NFS CLIENT
 
 Instalar dependecias:
