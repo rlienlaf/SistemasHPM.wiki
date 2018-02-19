@@ -14,3 +14,5 @@ color: white;
 }
 ```
 Podemos reemplazar `white` por el color que queramos.
+
+Es necesario reiniciar para aplicar los cambios.
