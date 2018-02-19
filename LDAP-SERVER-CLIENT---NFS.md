@@ -2,6 +2,260 @@ https://www.server-world.info/en/note?os=Fedora_27&p=openldap&f=3
 
 # LDAP SERVER
 
+## Instalando
+Instalamos las dependencias:
+```
+>  dnf -y install openldap-servers openldap-clients
+```
+
+Luego, ejecutamos los siguientes comandos para iniciar una configuración default:
+
+```
+cp /usr/share/openldap-servers/DB_CONFIG.example /var/lib/ldap/DB_CONFIG 
+chown ldap. /var/lib/ldap/DB_CONFIG 
+```
+
+Iniciamos y habilitamos el servicio:
+
+```
+systemctl start slapd
+systemctl enable slapd
+```
+
+### Creamos una politica para SELinux:
+Instalamos:
+```
+>  dnf -y install checkpolicy policycoreutils-python-utils 
+```
+
+Creamos un archivo `slapd.te` y escribimos:
+
+* slapd.te
+
+```
+module slapd 1.0;
+
+require {
+        type slapd_t;
+        type slapd_db_t;
+        class file map;
+}
+
+#============= slapd_t ==============
+allow slapd_t slapd_db_t:file map;
+```
+
+Activamos la configuración:
+
+```
+checkmodule -m -M -o slapd.mod slapd.te 
+semodule_package --outfile slapd.pp --module slapd.mod 
+semodule -i slapd.pp 
+```
+
+## Configurando la configuración del admin de LDAP
+
+Ejecutamos el comando:
+```
+>  slappasswd 
+```
+Aquí podemos ingresar una contraseña y nos la devolverá encriptada, de la forma `{SSHA}xxxxxxxxxxxxxxxxxxxx`, copiamos esta contraseña encriptada.
+
+Creamos el archivo `chrootpw.ldif` (reemplazar la clave donde sea necesario):
+
+* chrootpw.ldif
+
+```
+dn: olcDatabase={0}config,cn=config
+changetype: modify
+add: olcRootPW
+# Aqui va la contraseña encriptada que obtuvimos anteriormente:
+olcRootPW: {SSHA}xxxxxxxxxxxxxxxxxxxxxxxx
+```
+
+Cargamos la configuración recien hecha:
+```
+>  ldapadd -Y EXTERNAL -H ldapi:/// -f chrootpw.ldif 
+```
+
+Luego, importamos algunos esquemas para nuestro servicio de LDAP:
+
+```
+>  ldapadd -Y EXTERNAL -H ldapi:/// -f /etc/openldap/schema/cosine.ldif 
+>  ldapadd -Y EXTERNAL -H ldapi:/// -f /etc/openldap/schema/nis.ldif 
+>  ldapadd -Y EXTERNAL -H ldapi:/// -f /etc/openldap/schema/inetorgperson.ldif
+```
+
+## Configurando la base de datos de LDAP
+
+Generamos una clave para la base de datos (podemos usar la misma que para el admin):
+```
+slappasswd
+```
+Recibimos una clave encriptada nuevamente, de la forma: `{SSHA}xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx`
+
+Creamos un archivo `chdomain.ldif `, y escribimos (reemplazar la clave donde sea necesario):
+
+* chdomain.ldif
+
+```
+dn: olcDatabase={1}monitor,cn=config
+changetype: modify
+replace: olcAccess
+olcAccess: {0}to * by dn.base="gidNumber=0+uidNumber=0,cn=peercred,cn=external,cn=auth"
+  read by dn.base="cn=Manager,dc=hpm,dc=cl" read by * none
+
+dn: olcDatabase={2}mdb,cn=config
+changetype: modify
+replace: olcSuffix
+olcSuffix: dc=hpm,dc=cl
+
+dn: olcDatabase={2}mdb,cn=config
+changetype: modify
+replace: olcRootDN
+olcRootDN: cn=Manager,dc=hpm,dc=cl
+
+dn: olcDatabase={2}mdb,cn=config
+changetype: modify
+add: olcRootPW
+# Aqui agregamos la clave encriptada:
+olcRootPW: {SSHA}xxxxxxxxxxxxxxxxxxxxxxxx
+
+dn: olcDatabase={2}mdb,cn=config
+changetype: modify
+add: olcAccess
+olcAccess: {0}to attrs=userPassword,shadowLastChange by
+  dn="cn=Manager,dc=hpm,dc=cl" write by anonymous auth by self write by * none
+olcAccess: {1}to dn.base="" by * read
+olcAccess: {2}to * by dn="cn=Manager,dc=hpm,dc=cl" write by * read
+``` 
+
+Cargamos la configuración:
+
+```
+>  ldapmodify -Y EXTERNAL -H ldapi:/// -f chdomain.ldif 
+```
+
+## Configurando el dominio:
+
+Creamos el archivo `basedomain.ldif` y escribimos:
+
+```
+dn: dc=hpm,dc=cl
+objectClass: top
+objectClass: dcObject
+objectclass: organization
+o: Hospital Puerto Montt
+dc: hpm
+
+dn: cn=Manager,dc=hpm,dc=cl
+objectClass: organizationalRole
+cn: Manager
+description: Directory Manager
+
+dn: ou=People,dc=hpm,dc=cl
+objectClass: organizationalUnit
+ou: People
+
+dn: ou=Group,dc=hpm,dc=cl
+objectClass: organizationalUnit
+ou: Group
+```
+
+Cargamos nuestra configuración:
+
+```
+>  ldapadd -x -D cn=Manager,dc=srv,dc=world -W -f basedomain.ldif 
+```
+
+## Creando certificados SSL para LDAP
+
+Entramos a la carpeta `/etc/pki/tls/certs`
+```
+cd /etc/pki/tls/certs 
+```
+
+Ejecutamos el siguiente comando para generar una llave, el cual nos pedirá ingresar una contraseña:
+
+```
+make server.key 
+```
+
+Para que no nos pidan esta contraseña cada vez que ingresemos, ejecutamos el siguiente comando:
+```
+openssl rsa -in server.key -out server.key 
+```
+
+Luego, generamos un certificado con la llave que creamos:
+```
+>  make server.csr 
+```
+Este comando nos pedirá ingresar unos datos, los cuales en orden son:
+```
+Country Name (2 letter code) [XX]:      # El código del país, en nuestro caso: CL
+State or Province Name (full name) []:      # La región, en nuestro caso: Los Lagos
+Locality Name (eg, city) [Default City]:       # La ciudad, en nuestro caso: Puerto Montt
+Organization Name (eg, company) [Default Company Ltd]:        # La empresa, en nuestro caso: Hospital Puerto Montt
+Organizational Unit Name (eg, section) []:      # El departamento, en nuestro caso: TI
+Common Name (eg, your name or your server's hostname) []:        # El nombre del servidor, en este caso: ldap.hpm.cl
+Email Address []:         # El email del administrador, puede ser: cmoncada@ssdr.gob.cl
+
+Please enter the following 'extra' attributes
+to be sent with your certificate request
+A challenge password []:     # Una contraseña
+An optional company name []:     # Un nombre opcional, puede ser: HPM
+```
+
+Finalmente, firmamos nuestro certificado ejecutando el comando:
+```
+openssl x509 -in server.csr -out server.crt -req -signkey server.key -days 3650 
+```
+
+## Configurando el servidor LDAP con los certificados
+
+Copiamos los certificados que recién hicimos:
+
+```
+cp /etc/pki/tls/certs/server.key /etc/pki/tls/certs/server.crt /etc/pki/tls/certs/ca-bundle.crt /etc/openldap/certs/ 
+```
+
+Les asignamos los permisos correspondientes:
+
+```
+chown ldap. /etc/openldap/certs/server.key /etc/openldap/certs/server.crt /etc/openldap/certs/ca-bundle.crt 
+```
+
+Creamos el archivo `mod_ssl.ldif`, en donde escribimos:
+
+* mod_ssl.ldif 
+
+```
+dn: cn=config
+changetype: modify
+add: olcTLSCACertificateFile
+olcTLSCACertificateFile: /etc/openldap/certs/ca-bundle.crt
+-
+replace: olcTLSCertificateFile
+olcTLSCertificateFile: /etc/openldap/certs/server.crt
+-
+replace: olcTLSCertificateKeyFile
+olcTLSCertificateKeyFile: /etc/openldap/certs/server.key
+```
+
+Cargamos nuestra configuración:
+
+```
+ldapmodify -Y EXTERNAL -H ldapi:/// -f mod_ssl.ldif 
+```
+
+Finalmente, reiniciamos el servicio para cargar todo y agregamos los servicios al firewall:
+
+```
+>  systemctl restart slapd 
+>  firewall-cmd --add-service={ldap,ldaps} --permanent 
+>  firewall-cmd --reload 
+```
+
 # LDAP CLIENT
 Instalar dependecias:
 ```
