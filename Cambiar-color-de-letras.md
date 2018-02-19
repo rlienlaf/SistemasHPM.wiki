@@ -1,0 +1,16 @@
+# Cambiar color de letras en iconos escritorio
+
+Para cambiar el color de las letras para un usuario, es necesario crear un archivo `gtk.css` en la carpeta `~/.config/gtk-3.0/`
+
+```
+cd ~/.config/gtk-3.0/
+vim gtk.css
+```
+
+En donde escribimos lo siguiente:
+```
+.nautilus-desktop.nautilus-canvas-item {
+color: white;
+}
+```
+Podemos reemplazar `white` por el color que queramos.
