@@ -18,6 +18,7 @@ Luego, habilitamos las conexiones externas, para ello editamos el archivo `/etc/
 ldap_tls_reqcert = allow 
 ```
 Debería quedar algo parecido a:
+
 * /etc/sssd/sssd.conf
 ```
 [domain/default]
@@ -41,6 +42,10 @@ ldap_tls_reqcert = allow
 Guardamos el archivo y reiniciamos el servicio sssd para cargar los cambios:
 ```
 >  systemctl restart sssd
+```
+Además modificamos el archivo (en caso de existir) `/etc/nsswitch.conf`, en donde cambiamos la línea `automount` a:
+```
+automount:  ldap files
 ```
 
 # NFS SERVER
