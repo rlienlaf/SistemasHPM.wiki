@@ -8,6 +8,9 @@ vim gtk.css
 ```
 
 En donde escribimos lo siguiente:
+
+* /home/{usuario}/.config/gtk-3.0/gtk.css
+
 ```
 .nautilus-desktop.nautilus-canvas-item {
 color: white;
