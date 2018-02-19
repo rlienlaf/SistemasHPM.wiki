@@ -40,7 +40,7 @@ Es un error bastante común, para probarlo se puede ejecutar el comando:
 ```
 >  setenforce 0
 ```
-Esto desactiva SELinux hasta que se reinicie el equipo, por mientras se puede ocupar normalmente. Si dicho comando arregló el problema es recomendable revisar la documentación de 'Arreglar SELinux' para solucionar correctamente el problema.
+Esto desactiva SELinux hasta que se reinicie el equipo, por mientras se puede ocupar normalmente. Si dicho comando arregló el problema es recomendable revisar la documentación de [Arreglando problemas de SELinux](https://github.com/rlienlaf/SistemasHPM/wiki/Arreglando-problemas-de-SELinux) para solucionar correctamente el problema.
 
 # Errores en Servidores
 
@@ -75,4 +75,4 @@ Es un error bastante común, para probarlo se puede ejecutar el comando:
 ```
 >  setenforce 0
 ```
-Esto desactiva SELinux hasta que se reinicie el equipo, por mientras se puede ocupar normalmente. Si dicho comando arregló el problema es recomendable revisar la documentación de 'Arreglar SELinux' para solucionar correctamente el problema.
+Esto desactiva SELinux hasta que se reinicie el equipo, por mientras se puede ocupar normalmente. Si dicho comando arregló el problema es recomendable revisar la documentación de [Arreglando problemas de SELinux](https://github.com/rlienlaf/SistemasHPM/wiki/Arreglando-problemas-de-SELinux) para solucionar correctamente el problema.
