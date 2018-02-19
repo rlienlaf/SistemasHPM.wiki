@@ -1,5 +1,29 @@
 # Errores en usuarios
 
+## Errores al conectarse via SSH
+
+A veces puede haber problemas con el servicio que permite las conexiones SSH, para lo mismo hay un par de cosas que podemos revisar:
+
+* Primero podemos revisar si esta instalado:
+
+```
+>  dnf install openssh openssh-server
+```
+
+* Segundo podemos revisar si el servicio esta corriendo:
+
+```
+>  systemctl restart sshd
+>  systemctl enable sshd
+```
+
+* Tercero, podemos revisar si falta alguna regla en el firewall:
+
+```
+>  firewall-cmd --add-service=ssh --permanent
+>  firewall-cmd --reload
+```
+
 ## Errores cargando escritorio gráfico
 
 Puede ser un problema con el servicio que muestra los gráficos, el cual podemos reiniciar ejecutando el siguiente comando:
