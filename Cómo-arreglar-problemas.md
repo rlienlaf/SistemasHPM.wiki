@@ -1,0 +1,78 @@
+# Errores en usuarios
+
+## Errores cargando escritorio gráfico
+
+Puede ser un problema con el servicio que muestra los gráficos, el cual podemos reiniciar ejecutando el siguiente comando:
+
+```
+systemctl restart gdm
+```
+
+## Errores montando cuentas
+
+Hay cuatro tipos de errores que pueden pasar si es que un equipo no monta cuentas:
+
+### Error de red
+
+Ya que el montado de cuentas y autenticación es por red, puede que haya algún problema con la conexión o configuración de la red.
+
+También se puede probar a reiniciar el servicio de red, ejecutando el comando:
+
+```
+>  systemctl restart NetworkManager
+```
+
+### Error de configuración
+
+Puede que alguna configuración este mala, para arreglarlo hay que revisar la documentación de NFS Client y LDAP Cliente y revisar que las configuraciones hechas coincidan.
+
+### Error de servicios
+
+Es un error bastante común, puede que algún servicio haya fallado, para solucionarlo se pueden reiniciar todos los servicios correspondientes al montado de cuentas. Ejecutamos:
+
+```
+>  systemctl restart autofs rpcbind sssd NetworkManager
+```
+
+### Error de SELinux
+
+Es un error bastante común, para probarlo se puede ejecutar el comando:
+```
+>  setenforce 0
+```
+Esto desactiva SELinux hasta que se reinicie el equipo, por mientras se puede ocupar normalmente. Si dicho comando arregló el problema es recomendable revisar la documentación de 'Arreglar SELinux' para solucionar correctamente el problema.
+
+# Errores en Servidores
+
+## Servidor LDAP y NFS
+
+### Error de red
+
+Ya que el montado de cuentas y autenticación es por red, puede que haya algún problema con la conexión o configuración de la red.
+
+También se puede probar a reiniciar el servicio de red, ejecutando el comando:
+
+```
+>  systemctl restart NetworkManager
+```
+
+### Error de configuración
+
+Puede que alguna configuración este mala, para arreglarlo hay que revisar la documentación de NFS Client y LDAP Cliente y revisar que las configuraciones hechas coincidan.
+
+### Error de servicios
+
+Es un error bastante común, puede que algún servicio haya fallado, para solucionarlo se pueden reiniciar todos los servicios correspondientes al montado de cuentas. Ejecutamos:
+
+```
+>  systemctl restart rpcbind sssd slapd nfs NetworkManager nfs-server rpc-statd nfs-idmapd
+```
+
+
+### Error de SELinux
+
+Es un error bastante común, para probarlo se puede ejecutar el comando:
+```
+>  setenforce 0
+```
+Esto desactiva SELinux hasta que se reinicie el equipo, por mientras se puede ocupar normalmente. Si dicho comando arregló el problema es recomendable revisar la documentación de 'Arreglar SELinux' para solucionar correctamente el problema.
