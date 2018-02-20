@@ -146,6 +146,8 @@ Cargamos la configuración:
 
 Creamos el archivo `basedomain.ldif` y escribimos:
 
+* `basedomain.ldif`
+
 ```
 dn: dc=hpm,dc=cl
 objectClass: top
