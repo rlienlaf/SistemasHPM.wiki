@@ -17,15 +17,15 @@ Instalamos las dependencias:
 Luego, ejecutamos los siguientes comandos para iniciar una configuración default:
 
 ```
-cp /usr/share/openldap-servers/DB_CONFIG.example /var/lib/ldap/DB_CONFIG 
-chown ldap. /var/lib/ldap/DB_CONFIG 
+>  cp /usr/share/openldap-servers/DB_CONFIG.example /var/lib/ldap/DB_CONFIG 
+>  chown ldap. /var/lib/ldap/DB_CONFIG 
 ```
 
 Iniciamos y habilitamos el servicio:
 
 ```
-systemctl start slapd
-systemctl enable slapd
+>  systemctl start slapd
+>  systemctl enable slapd
 ```
 
 ### Creamos una politica para SELinux:
@@ -54,9 +54,9 @@ allow slapd_t slapd_db_t:file map;
 Activamos la configuración:
 
 ```
-checkmodule -m -M -o slapd.mod slapd.te 
-semodule_package --outfile slapd.pp --module slapd.mod 
-semodule -i slapd.pp 
+>  checkmodule -m -M -o slapd.mod slapd.te 
+>  semodule_package --outfile slapd.pp --module slapd.mod 
+>  semodule -i slapd.pp 
 ```
 
 ## Configurando la configuración del admin de LDAP
@@ -96,7 +96,7 @@ Luego, importamos algunos esquemas para nuestro servicio de LDAP:
 
 Generamos una clave para la base de datos (podemos usar la misma que para el admin):
 ```
-slappasswd
+>  slappasswd
 ```
 Recibimos una clave encriptada nuevamente, de la forma: `{SSHA}xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx`
 
@@ -178,18 +178,18 @@ Cargamos nuestra configuración:
 
 Entramos a la carpeta `/etc/pki/tls/certs`
 ```
-cd /etc/pki/tls/certs 
+>  cd /etc/pki/tls/certs 
 ```
 
 Ejecutamos el siguiente comando para generar una llave, el cual nos pedirá ingresar una contraseña:
 
 ```
-make server.key 
+>  make server.key 
 ```
 
 Para que no nos pidan esta contraseña cada vez que ingresemos, ejecutamos el siguiente comando:
 ```
-openssl rsa -in server.key -out server.key 
+>  openssl rsa -in server.key -out server.key 
 ```
 
 Luego, generamos un certificado con la llave que creamos:
@@ -214,7 +214,7 @@ An optional company name []:     # Un nombre opcional, puede ser: HPM
 
 Finalmente, firmamos nuestro certificado ejecutando el comando:
 ```
-openssl x509 -in server.csr -out server.crt -req -signkey server.key -days 3650 
+>  openssl x509 -in server.csr -out server.crt -req -signkey server.key -days 3650 
 ```
 
 ## Configurando el servidor LDAP con los certificados
@@ -222,13 +222,13 @@ openssl x509 -in server.csr -out server.crt -req -signkey server.key -days 3650
 Copiamos los certificados que recién hicimos:
 
 ```
-cp /etc/pki/tls/certs/server.key /etc/pki/tls/certs/server.crt /etc/pki/tls/certs/ca-bundle.crt /etc/openldap/certs/ 
+>  cp /etc/pki/tls/certs/server.key /etc/pki/tls/certs/server.crt /etc/pki/tls/certs/ca-bundle.crt /etc/openldap/certs/ 
 ```
 
 Les asignamos los permisos correspondientes:
 
 ```
-chown ldap. /etc/openldap/certs/server.key /etc/openldap/certs/server.crt /etc/openldap/certs/ca-bundle.crt 
+>  chown ldap. /etc/openldap/certs/server.key /etc/openldap/certs/server.crt /etc/openldap/certs/ca-bundle.crt 
 ```
 
 Creamos el archivo `mod_ssl.ldif`, en donde escribimos:
@@ -251,7 +251,7 @@ olcTLSCertificateKeyFile: /etc/openldap/certs/server.key
 Cargamos nuestra configuración:
 
 ```
-ldapmodify -Y EXTERNAL -H ldapi:/// -f mod_ssl.ldif 
+>  ldapmodify -Y EXTERNAL -H ldapi:/// -f mod_ssl.ldif 
 ```
 
 Finalmente, reiniciamos el servicio para cargar todo y agregamos los servicios al firewall:
@@ -313,7 +313,7 @@ automount:  ldap files
 Instalamos los paquetes:
 
 ```
-dnf -y install nfs-utils 
+>  dnf -y install nfs-utils 
 ```
 Luego, modificamos el archivo `/etc/exports`, en donde escribimos:
 
