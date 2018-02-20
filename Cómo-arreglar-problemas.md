@@ -29,7 +29,7 @@ A veces puede haber problemas con el servicio que permite las conexiones SSH, pa
 Puede ser un problema con el servicio que muestra los gráficos, el cual podemos reiniciar ejecutando el siguiente comando:
 
 ```
-systemctl restart gdm
+>  systemctl restart gdm
 ```
 
 ## Errores montando cuentas
