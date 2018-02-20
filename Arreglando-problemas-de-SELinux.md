@@ -42,7 +42,7 @@ En donde los comandos a ejecutar en el ejemplo serían `grep httpd /var/log/audi
 
 De todas las soluciones que se dan, las primeras son las mejores, mientras que la última (y quizás la única que aparezca) siempre funcionará.
 
-Finalmente, repetir el proceso por cada alerta que aaprezca.
+Finalmente, repetir el proceso por cada alerta que aparezca.
 
 ## Plan B
 
