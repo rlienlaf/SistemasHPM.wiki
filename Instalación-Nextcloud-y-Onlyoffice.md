@@ -4,7 +4,10 @@ Primeramente necesitamos instalar Git:
 >  dnf install git
 ```
 
-## Luego bajamos el repositorio:
+## Descargamos el repositorio 
+
+Bajamos el repositorio con Git:
+
 ```
 >  git clone --recursive https://github.com/ONLYOFFICE/docker-onlyoffice-owncloud
 >  cd docker-onlyoffice-owncloud
