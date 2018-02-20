@@ -6,12 +6,12 @@ https://github.com/vmavromatis/gnome-layout-manager
 
 Para instalar el entorno de Windows en Linux, primero necesitamos que el computador tenga instalado las siguientes dependecias (se necesita root para esto):
 ```
-dnf install unity-gtk-module-common zenity wget curl unzip
+>  dnf install unity-gtk-module-common zenity wget curl unzip
 ```
 
 Después ejecutamos los siguientes comandos para instalarlo (esto se ejecuta como el usuario):
 ```
-wget https://raw.githubusercontent.com/bill-mavromatis/gnome-layout-manager/master/layoutmanager.sh
-chmod +x layoutmanager.sh
-./layoutmanager.sh --windows
+>  wget https://raw.githubusercontent.com/bill-mavromatis/gnome-layout-manager/master/layoutmanager.sh
+>  chmod +x layoutmanager.sh
+>  ./layoutmanager.sh --windows
 ```
