@@ -1,6 +1,7 @@
 https://help.gnome.org/admin/system-admin-guide/stable/login-userlist-disable.html.en
 
-### Primero necesitamos crear un perfil para el daemon de GNOME
+### Crear perfil para GNOME
+Primero necesitamos crear un perfil para el daemon de GNOME
 Entramos a la carpeta `/etc/dconf/profile/` y creamos el archivo `gdm`:
 
 ```
