@@ -323,8 +323,8 @@ Luego, modificamos el archivo `/etc/exports`, en donde escribimos:
 
 Después, iniciamos y habilitamos los servicios:
 ```
-systemctl start rpcbind autofs
-systemctl enable rpcbind autofs
+>  systemctl start rpcbind autofs
+>  systemctl enable rpcbind autofs
 ```
 
 Finalmente, agregamos el servicio al firewall:
