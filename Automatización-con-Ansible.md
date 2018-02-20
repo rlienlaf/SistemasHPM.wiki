@@ -88,7 +88,7 @@ El primero comando creará un directorio `test/` en la IP 10.7.164.190, el segun
 * La segunda forma es utilizar el comando Ansible para realizar comandos sobre un equipo, un grupo o a todos los equipos:
 
 ```
-ansible {objetivo} -m {comando}
+>  ansible {objetivo} -m {comando}
 ```
 
 Ejemplo:
