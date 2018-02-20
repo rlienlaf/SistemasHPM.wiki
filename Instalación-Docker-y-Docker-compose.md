@@ -35,5 +35,5 @@ Ejecutamos los siguientes comandos:
 ## Prueba
 Para testear que docker-compose se instaló correctamente, podemos ejecutar:
 ```
-docker-compose --version
+>  docker-compose --version
 ```
