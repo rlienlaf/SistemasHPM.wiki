@@ -263,7 +263,7 @@ Finalmente, reiniciamos el servicio para cargar todo y agregamos los servicios a
 ```
 
 # LDAP CLIENT
-Instalar dependecias:
+Instalar dependencias:
 ```
 >  dnf -y install openldap-clients sssd sssd-ldap
 ```
