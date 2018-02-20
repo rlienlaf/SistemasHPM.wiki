@@ -36,8 +36,8 @@ por: (para este caso al server se accedera por el puerto 10080 y 10443)
     - 10443:443 
 ```
 
-## Iniciamos los containers de Docker:
-Cada vez que queramos levantar los containers ejecutamos:
+## Iniciar Containers
+Iniciamos los containers de Docker. Cada vez que queramos levantar los containers ejecutamos:
 ```
 >  docker-compose up --build -d
 ```
