@@ -1,4 +1,4 @@
-https://www.server-world.info/en/note?os=Fedora_27&p=openldap&f=3
+https://www.server-world.info/en/note?os=Fedora_27&p=openldap
 
 
 LDAP es el servicio para autenticar usuarios, mientras que NFS es el servicio para transferir archivos. Por lo mismo, un equipo cualquiera (cliente) debe tener ambos servicios instalados, mientras que para el Servidor se pueden usar uno para LDAP server y otro para NFS server, sin embargo, es recomendable que ambos servidores sean el mismo.
