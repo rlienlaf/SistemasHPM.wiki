@@ -11,27 +11,27 @@ LDAP es el servicio para autenticar usuarios, mientras que NFS es el servicio pa
 ## Instalando
 Instalamos las dependencias:
 ```
->  dnf -y install openldap-servers openldap-clients
+root$  dnf -y install openldap-servers openldap-clients
 ```
 
 Luego, ejecutamos los siguientes comandos para iniciar una configuración default:
 
 ```
->  cp /usr/share/openldap-servers/DB_CONFIG.example /var/lib/ldap/DB_CONFIG 
->  chown ldap. /var/lib/ldap/DB_CONFIG 
+root$  cp /usr/share/openldap-servers/DB_CONFIG.example /var/lib/ldap/DB_CONFIG 
+root$  chown ldap. /var/lib/ldap/DB_CONFIG 
 ```
 
 Iniciamos y habilitamos el servicio:
 
 ```
->  systemctl start slapd
->  systemctl enable slapd
+root$  systemctl start slapd
+root$  systemctl enable slapd
 ```
 
 ### Creamos una politica para SELinux:
 Instalamos:
 ```
->  dnf -y install checkpolicy policycoreutils-python-utils 
+root$  dnf -y install checkpolicy policycoreutils-python-utils 
 ```
 
 Creamos un archivo `slapd.te` y escribimos:
@@ -54,16 +54,16 @@ allow slapd_t slapd_db_t:file map;
 Activamos la configuración:
 
 ```
->  checkmodule -m -M -o slapd.mod slapd.te 
->  semodule_package --outfile slapd.pp --module slapd.mod 
->  semodule -i slapd.pp 
+root$  checkmodule -m -M -o slapd.mod slapd.te 
+root$  semodule_package --outfile slapd.pp --module slapd.mod 
+root$  semodule -i slapd.pp 
 ```
 
 ## Configurando la configuración del admin de LDAP
 
 Ejecutamos el comando:
 ```
->  slappasswd 
+root$  slappasswd 
 ```
 Aquí podemos ingresar una contraseña y nos la devolverá encriptada, de la forma `{SSHA}xxxxxxxxxxxxxxxxxxxx`, copiamos esta contraseña encriptada.
 
@@ -81,22 +81,22 @@ olcRootPW: {SSHA}xxxxxxxxxxxxxxxxxxxxxxxx
 
 Cargamos la configuración recien hecha:
 ```
->  ldapadd -Y EXTERNAL -H ldapi:/// -f chrootpw.ldif 
+root$  ldapadd -Y EXTERNAL -H ldapi:/// -f chrootpw.ldif 
 ```
 
 Luego, importamos algunos esquemas para nuestro servicio de LDAP:
 
 ```
->  ldapadd -Y EXTERNAL -H ldapi:/// -f /etc/openldap/schema/cosine.ldif 
->  ldapadd -Y EXTERNAL -H ldapi:/// -f /etc/openldap/schema/nis.ldif 
->  ldapadd -Y EXTERNAL -H ldapi:/// -f /etc/openldap/schema/inetorgperson.ldif
+root$  ldapadd -Y EXTERNAL -H ldapi:/// -f /etc/openldap/schema/cosine.ldif 
+root$  ldapadd -Y EXTERNAL -H ldapi:/// -f /etc/openldap/schema/nis.ldif 
+root$  ldapadd -Y EXTERNAL -H ldapi:/// -f /etc/openldap/schema/inetorgperson.ldif
 ```
 
 ## Configurando la base de datos de LDAP
 
 Generamos una clave para la base de datos (podemos usar la misma que para el admin):
 ```
->  slappasswd
+root$  slappasswd
 ```
 Recibimos una clave encriptada nuevamente, de la forma: `{SSHA}xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx`
 
@@ -139,7 +139,7 @@ olcAccess: {2}to * by dn="cn=Manager,dc=hpm,dc=cl" write by * read
 Cargamos la configuración:
 
 ```
->  ldapmodify -Y EXTERNAL -H ldapi:/// -f chdomain.ldif 
+root$  ldapmodify -Y EXTERNAL -H ldapi:/// -f chdomain.ldif 
 ```
 
 ## Configurando el dominio:
@@ -173,30 +173,30 @@ ou: Group
 Cargamos nuestra configuración:
 
 ```
->  ldapadd -x -D cn=Manager,dc=srv,dc=world -W -f basedomain.ldif 
+root$  ldapadd -x -D cn=Manager,dc=srv,dc=world -W -f basedomain.ldif 
 ```
 
 ## Creando certificados SSL para LDAP
 
 Entramos a la carpeta `/etc/pki/tls/certs`
 ```
->  cd /etc/pki/tls/certs 
+root$  cd /etc/pki/tls/certs 
 ```
 
 Ejecutamos el siguiente comando para generar una llave, el cual nos pedirá ingresar una contraseña:
 
 ```
->  make server.key 
+root$  make server.key 
 ```
 
 Para que no nos pidan esta contraseña cada vez que ingresemos, ejecutamos el siguiente comando:
 ```
->  openssl rsa -in server.key -out server.key 
+root$  openssl rsa -in server.key -out server.key 
 ```
 
 Luego, generamos un certificado con la llave que creamos:
 ```
->  make server.csr 
+root$  make server.csr 
 ```
 Este comando nos pedirá ingresar unos datos, los cuales en orden son:
 ```
@@ -216,7 +216,7 @@ An optional company name []:     # Un nombre opcional, puede ser: HPM
 
 Finalmente, firmamos nuestro certificado ejecutando el comando:
 ```
->  openssl x509 -in server.csr -out server.crt -req -signkey server.key -days 3650 
+root$  openssl x509 -in server.csr -out server.crt -req -signkey server.key -days 3650 
 ```
 
 ## Configurando el servidor LDAP con los certificados
@@ -224,13 +224,13 @@ Finalmente, firmamos nuestro certificado ejecutando el comando:
 Copiamos los certificados que recién hicimos:
 
 ```
->  cp /etc/pki/tls/certs/server.key /etc/pki/tls/certs/server.crt /etc/pki/tls/certs/ca-bundle.crt /etc/openldap/certs/ 
+root$  cp /etc/pki/tls/certs/server.key /etc/pki/tls/certs/server.crt /etc/pki/tls/certs/ca-bundle.crt /etc/openldap/certs/ 
 ```
 
 Les asignamos los permisos correspondientes:
 
 ```
->  chown ldap. /etc/openldap/certs/server.key /etc/openldap/certs/server.crt /etc/openldap/certs/ca-bundle.crt 
+root$  chown ldap. /etc/openldap/certs/server.key /etc/openldap/certs/server.crt /etc/openldap/certs/ca-bundle.crt 
 ```
 
 Creamos el archivo `mod_ssl.ldif`, en donde escribimos:
@@ -253,25 +253,25 @@ olcTLSCertificateKeyFile: /etc/openldap/certs/server.key
 Cargamos nuestra configuración:
 
 ```
->  ldapmodify -Y EXTERNAL -H ldapi:/// -f mod_ssl.ldif 
+root$  ldapmodify -Y EXTERNAL -H ldapi:/// -f mod_ssl.ldif 
 ```
 
 Finalmente, reiniciamos el servicio para cargar todo y agregamos los servicios al firewall:
 
 ```
->  systemctl restart slapd 
->  firewall-cmd --add-service={ldap,ldaps} --permanent 
->  firewall-cmd --reload 
+root$  systemctl restart slapd 
+root$  firewall-cmd --add-service={ldap,ldaps} --permanent 
+root$  firewall-cmd --reload 
 ```
 
 # LDAP CLIENT
 Instalar dependencias:
 ```
->  dnf -y install openldap-clients sssd sssd-ldap
+root$  dnf -y install openldap-clients sssd sssd-ldap
 ```
 Luego nos sincronizamos con el servidor:
 ```
->  authconfig --enableldap --enableldaptls --enableldapauth --ldapserver=10.7.164.145 --ldapbasedn="dc=hpm,dc=cl" --enablemkhomedir --update
+root$  authconfig --enableldap --enableldaptls --enableldapauth --ldapserver=10.7.164.145 --ldapbasedn="dc=hpm,dc=cl" --enablemkhomedir --update
 ```
 **Importante:** 10.7.164.145 es la IP del servidor en donde se configuró LDAP, cambiar dicha IP en el comando a la IP del servidor de LDAP que se esté utilizando.
 
@@ -303,7 +303,7 @@ ldap_tls_reqcert = allow
 
 Guardamos el archivo y reiniciamos el servicio sssd para cargar los cambios:
 ```
->  systemctl restart sssd
+root$  systemctl restart sssd
 ```
 Además modificamos el archivo (en caso de existir) `/etc/nsswitch.conf`, en donde cambiamos la línea `automount` a:
 ```
@@ -315,9 +315,11 @@ automount:  ldap files
 Instalamos los paquetes:
 
 ```
->  dnf -y install nfs-utils 
+root$  dnf -y install nfs-utils rpcbind
 ```
 Luego, modificamos el archivo `/etc/exports`, en donde escribimos:
+
+* `/etc/exports`
 
 ```
 /home 10.7.0.0/16(rw,sync,no_root_squash)
@@ -325,39 +327,41 @@ Luego, modificamos el archivo `/etc/exports`, en donde escribimos:
 
 Después, iniciamos y habilitamos los servicios:
 ```
->  systemctl start rpcbind autofs
->  systemctl enable rpcbind autofs
+root$  systemctl start rpcbind nfs
+root$  systemctl enable rpcbind nfs
 ```
 
 Finalmente, agregamos el servicio al firewall:
 
 ```
->  firewall-cmd --add-service=nfs --permanent
->  firewall-cmd --reload
+root$  firewall-cmd --add-service={nfs,rpc-bind,mountd} --permanent
+root$  firewall-cmd --reload
 ```
 
 # NFS CLIENT
 
 Instalar dependecias:
 ```
->  dnf -y install nfs-utils autofs
+root$  dnf -y install nfs-utils autofs rpcbind
 ```
 
 Reiniciamos y habilitamos el servicio:
 ```
->  systemctl restart rpcbind
->  systemctl enable rpcbind
+root$  systemctl restart rpcbind autofs
+root$  systemctl enable rpcbind autofs
 ```
 Luego, modificamos el archivo `/etc/auto.master`, en donde agregamos al final la siguiente línea (y dejamos una línea vacía al final):
 * /etc/auto.master
 ```
 /home /etc/auto.home --timeout=300
-
+# <- DEJAR EN BLANCO ESTA LINEA ->
 ```
 Es **importante** que el archivo `/etc/auto.master` tenga al final una línea vacía.
 
 Luego, creamos el archivo `/etc/auto.home`, en donde escribimos la línea:
+
 * /etc/auto.home
+
 ```
 * -fstype=nfs,rw,nosuid,soft  10.7.164.145:/home/&
 ```
@@ -365,5 +369,5 @@ Luego, creamos el archivo `/etc/auto.home`, en donde escribimos la línea:
 
 Finalmente, recargamos el servicio de montado autofs:
 ```
->  systemctl restart autofs
+root$  systemctl restart autofs
 ```
