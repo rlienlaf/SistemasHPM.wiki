@@ -3,24 +3,24 @@
 ## Instalación
 Primero hay que configurar los repos :
 ```
->  dnf -y install dnf-plugins-core
->  dnf config-manager --add-repo https://download.docker.com/linux/fedora/docker-ce.repo
+root$  dnf -y install dnf-plugins-core
+root$  dnf config-manager --add-repo https://download.docker.com/linux/fedora/docker-ce.repo
 ```
 Luego, instalamos:
 ```
->  dnf install docker-ce
+root$  dnf install docker-ce
 ```
 
 Finalmente iniciamos y habilitamos Docker:
 ```
->  systemctl start docker
->  systemctl enable docker
+root$  systemctl start docker
+root$  systemctl enable docker
 ```
 
 ## Prueba
 Para probar si Docker se instaló correctamente, podemos ejecutar el comando:
 ```
->  docker run hello-world
+root$  docker run hello-world
 ```
 
 # Docker-compose
@@ -28,12 +28,12 @@ Para probar si Docker se instaló correctamente, podemos ejecutar el comando:
 Ejecutamos los siguientes comandos:
 
 ```
->  curl -L https://github.com/docker/compose/releases/download/1.19.0/docker-compose-`uname -s`-`uname -m` -o /usr/local/bin/docker-compose
->  chmod +x /usr/local/bin/docker-compose
+root$  curl -L https://github.com/docker/compose/releases/download/1.19.0/docker-compose-`uname -s`-`uname -m` -o /usr/local/bin/docker-compose
+root$  chmod +x /usr/local/bin/docker-compose
 ```
 
 ## Prueba
 Para testear que docker-compose se instaló correctamente, podemos ejecutar:
 ```
->  docker-compose --version
+root$  docker-compose --version
 ```
