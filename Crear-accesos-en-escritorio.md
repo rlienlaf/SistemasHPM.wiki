@@ -1,4 +1,4 @@
-http://diocesanos.es/blogs/equipotic/2014/10/02/creando-enlaces-en-el-escritorio-gnome-de-linux/
+Documentación oficial: http://diocesanos.es/blogs/equipotic/2014/10/02/creando-enlaces-en-el-escritorio-gnome-de-linux/
 
 
 ## Activar iconos en escritorio
@@ -6,12 +6,14 @@ http://diocesanos.es/blogs/equipotic/2014/10/02/creando-enlaces-en-el-escritorio
 Por defecto los iconos en el escritorio están desactivados, por lo que hay que ejecutar un comando para activarlos:
 
 ```
->  gsettings set org.gnome.desktop.background show-desktop-icons true
+usuario$  gsettings set org.gnome.desktop.background show-desktop-icons true
 ```
 
 ## Creando un Acceso directo
 
 Para crear un icono, en la carpeta Escritorio (o Desktop) del usuario, creamos un archivo `nombre.desktop`. Por ejemplo, para crear un acceso a la Intranet podemos crear un archivo `intranet.desktop`, en donde escribimos lo siguiente:
+
+* `intranet.desktop`
 
 ```
 [Desktop Entry]
