@@ -3,7 +3,7 @@ Es bastante común que ocurran problemas con el servicio de seguridad SELinux, p
 # Instalar herramientas
 Es recomendable instalar herramientas que ayuden a debugear SELinux:
 ```
->  dnf install setroubleshoot setools
+root$  dnf install setroubleshoot setools
 ```
 
 # Revisar logs
@@ -11,7 +11,7 @@ Es recomendable instalar herramientas que ayuden a debugear SELinux:
 Con las herramientas instaladas revisar los logs se vuelve muy fácil, y hasta las herramientras entregan los comando a ejecutar para solucionar los problemas. Para revisar los logs ejecutamos:
 
 ```
->  sealert -a /var/log/audit/audit.log
+root$  sealert -a /var/log/audit/audit.log
 ```
 
 Este comando entregará un X número de alertas, lo cual se verá escrito en la primera línea:
@@ -49,7 +49,7 @@ Finalmente, repetir el proceso por cada alerta que aparezca.
 En caso de que nada lo solucione, siempre se puede desactivar momentáneamente SELinux, ejecutando el comando:
 
 ```
->  setenforce 0
+root$  setenforce 0
 ```
 
 SELinux volverá a iniciarse al reiniciarse el equipo.
