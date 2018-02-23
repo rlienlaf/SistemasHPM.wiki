@@ -13,3 +13,11 @@ usuario$  wget https://raw.githubusercontent.com/bill-mavromatis/gnome-layout-ma
 usuario$  chmod +x layoutmanager.sh
 usuario$  ./layoutmanager.sh --windows
 ```
+
+# Desinstalar Escritorio Windows 10
+
+Para el usuario que se le quiera desinstalar, ejecutar el comando:
+
+```
+usuario$  sh ~/layoutmanager.sh --vanilla
+```
