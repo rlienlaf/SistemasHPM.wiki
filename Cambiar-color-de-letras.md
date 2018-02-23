@@ -3,8 +3,8 @@
 Para cambiar el color de las letras para un usuario, es necesario crear un archivo `gtk.css` en la carpeta `~/.config/gtk-3.0/`
 
 ```
->  cd ~/.config/gtk-3.0/
->  vim gtk.css
+usuario$  cd ~/.config/gtk-3.0/
+usuario$  vim gtk.css
 ```
 
 En donde escribimos lo siguiente:
